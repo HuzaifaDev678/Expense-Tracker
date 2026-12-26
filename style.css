@@ -1,0 +1,2302 @@
+
+/* =========================
+   1. GLOBAL STYLES
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 30px 15px;
+}
+
+.container {
+    max-width: 650px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    color: #1e3a8a;
+    margin-bottom: 10px;
+}
+
+.container > p {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+/* =========================
+   2. NAVBAR
+========================= */
+
+.navbar {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    background: #243b55;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 10px;
+    margin-bottom: 2px;
+}
+
+.navbar-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.navbar-brand h2 {
+    color: white;
+    font-size: 20px;
+    margin: 0;
+}
+
+.navbar-brand p {
+    color: #d1dce8;
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+.theme-btn {
+    width: auto;
+    flex-shrink: 0;
+    background: #243b55;
+    color: white;
+    border: none;
+    padding: 6px 11px;
+    margin: 5px 0 0;
+    border-radius: 8px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.theme-btn:hover {
+    background: #365675;
+}
+
+.menu-btn {
+    display: block;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    margin-left: auto;
+    background: #365675;
+    color: white;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    font-size: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.menu-btn:hover {
+    background: #456b8d;
+    transform: scale(1.05);
+}
+
+.nav-links {
+    display: none;
+    position: absolute;
+    top: calc(100% + 5px);
+    right: 0;
+    width: 210px;
+    background: #243b55;
+    padding: 12px;
+    border-radius: 10px;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 1000;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.nav-links.show {
+    display: flex;
+}
+
+.nav-links a {
+    display: block;
+    padding: 10px;
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    background: #365675;
+    color: #38bdf8;
+}
+
+/* =========================
+   3. DASHBOARD
+========================= */
+
+.balance-card {
+    background: linear-gradient(135deg, #243b55, #42678f);
+    color: white;
+    padding: 28px;
+    border-radius: 18px;
+    margin-bottom: 22px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(36, 59, 85, 0.18);
+}
+
+.balance-card h3 {
+    font-size: 17px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.balance-card h2 {
+    font-size: 34px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.summary .income,
+.summary .expense {
+    background: white;
+    padding: 22px 15px;
+    border-radius: 16px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.summary .income:hover,
+.summary .expense:hover {
+    transform: translateY(-4px);
+}
+
+.summary h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.summary h2 {
+    font-size: 23px;
+    margin: 0;
+}
+
+.income h3 {
+    color: #16a34a;
+}
+
+.expense h3 {
+    color: #dc2626;
+}
+
+/* =========================
+   4. FORM SECTION
+========================= */
+
+.form-section {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.05);
+    margin-top: 25px;
+    margin-bottom: 20px;
+}
+
+.form-section h2 {
+    font-size: 23px;
+    color: #243b55;
+    margin-bottom: 22px;
+}
+
+.form-section input,
+.form-section select {
+    width: 100%;
+    padding: 13px 15px;
+    margin-bottom: 15px;
+    border: 1px solid #dce2e8;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    background: #f8fafc;
+    transition: 0.2s;
+}
+
+.form-section input:focus,
+.form-section select:focus {
+    border-color: #243b55;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(36,59,85,0.08);
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+#addBtn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #243b55, #42678f);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#addBtn:hover {
+    background: #1a2c40;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(36,59,85,0.2);
+}
+
+/* =========================
+   5. CATEGORY SECTION
+========================= */
+
+.category-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.category-section h2 {
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.category-section h2:not(:first-child) {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #e2e8f0;
+}
+
+#categorySummary {
+    list-style: none;
+}
+
+#categorySummary li {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+/* =========================
+   6. TRANSACTION SECTION
+========================= */
+
+.transaction-section {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-top: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.05);
+}
+
+.transaction-section h2 {
+    color: #243b55;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.transaction-section input,
+.transaction-section select {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 15px;
+    border: 1px solid #dce2e8;
+    border-radius: 10px;
+    font-size: 15px;
+    background: #f8fafc;
+}
+
+#hiddenHistory {
+    display: none;
+}
+
+#transactionList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#transactionList li {
+    padding: 12px 16px;
+    margin-bottom: 9px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    transition: 0.2s;
+}
+
+#transactionList li:hover {
+    background: #f1f5f9;
+    transform: translateY(-2px);
+}
+
+#transactionList li.income-transaction {
+    border-left: 5px solid #22c55e;
+}
+
+#transactionList li.expense-transaction {
+    border-left: 5px solid #ef4444;
+}
+
+/* Edit and Delete Buttons */
+
+.edit-btn,
+.delete-btn {
+    width: auto;
+    padding: 8px 14px;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.edit-btn {
+    background: #16a34a;
+}
+
+.edit-btn:hover {
+    background: #15803d;
+}
+
+.delete-btn {
+    background: #dc2626;
+}
+
+.delete-btn:hover {
+    background: #b91c1c;
+}
+
+/* =========================
+   7. HISTORY PAGE
+========================= */
+
+.container:has(.analytics-back-btn):has(#transactionList) {
+    max-width: 950px;
+    margin: 12px auto 0;
+}
+
+.container:has(.analytics-back-btn):has(#transactionList) .analytics-back-btn {
+    margin: 8px 0 15px;
+}
+
+.container:has(.analytics-back-btn):has(#transactionList) #filterType,
+.container:has(.analytics-back-btn):has(#transactionList) #searchInput {
+    width: calc(50% - 8px);
+    display: inline-block;
+    vertical-align: top;
+    height: 45px;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    border-radius: 9px;
+    background: white;
+}
+
+.transaction-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    list-style: none;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+
+.transaction-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.transaction-details h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+
+.transaction-details h2 {
+    margin: 0 0 8px;
+    font-size: 21px;
+}
+
+.transaction-details p {
+    margin: 8px 0 0;
+    color: #64748b;
+}
+
+.transaction-type {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.transaction-type.income {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.transaction-type.expense {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.transaction-card:has(.transaction-type.income) {
+    border-left: 5px solid #22c55e;
+}
+
+.transaction-card:has(.transaction-type.expense) {
+    border-left: 5px solid #ef4444;
+}
+
+/* =========================
+   8. ANALYTICS PAGE
+========================= */
+
+.analytics-back-btn {
+    width: auto;
+    padding: 10px 18px;
+    background: #243b55;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    margin: 8px 0 15px;
+}
+
+.analytics-back-btn:hover {
+    background: #1a2c40;
+}
+
+.analytics-header {
+    margin-bottom: 25px;
+}
+
+.analytics-header h1 {
+    font-size: 28px;
+    color: #243b55;
+    margin-bottom: 8px;
+}
+
+.analytics-header p {
+    color: #777;
+    font-size: 15px;
+    margin: 0;
+}
+
+.section-subtitle {
+    margin-bottom: 10px;
+}
+
+.container:has(#expenseChart) {
+    max-width: 950px;
+    margin: 12px auto 0;
+}
+
+.container:has(#expenseChart) .category-section {
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 14px;
+}
+
+.container:has(#expenseChart) .category-section h2 {
+    margin-bottom: 8px;
+    font-size: 20px;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    height: 320px;
+    margin: 10px auto 15px;
+}
+
+.chart-container canvas {
+    max-width: 100%;
+}
+
+#expenseDetails,
+#monthlyReport {
+    margin-top: 8px;
+    padding-left: 20px;
+}
+
+/* =========================
+   9. BUDGET PAGE
+========================= */
+
+.budget-container {
+    max-width: 950px;
+    margin: 12px auto 0;
+    padding: 15px;
+}
+
+.budget-container > h1 {
+    text-align: left;
+    font-size: 28px;
+    color: #243b55;
+    margin-bottom: 8px;
+}
+
+.budget-container > p {
+    text-align: left;
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.budget-section {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    margin-top: 15px;
+    margin-bottom: 20px;
+}
+
+.budget-section h2 {
+    color: #243b55;
+    margin-bottom: 20px;
+}
+
+.budget-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 15px;
+    margin-bottom: 30px;
+}
+
+.budget-card {
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border-left: 5px solid #243b55;
+    transition: 0.3s;
+}
+
+.budget-card:hover {
+    transform: translateY(-5px);
+}
+
+.budget-card:nth-child(1) {
+    border-left-color: #3b82f6;
+}
+
+.budget-card:nth-child(2) {
+    border-left-color: #ef4444;
+}
+
+.budget-card:nth-child(3) {
+    border-left-color: #22c55e;
+}
+
+.budget-card h3 {
+    color: #666;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.budget-card h2 {
+    color: #243b55;
+    font-size: 18px;
+    margin: 0;
+}
+
+/* =========================
+   10. BACKUP / EXTRA STYLES
+========================= */
+
+.theme-container {
+    max-width: 1100px;
+    margin: -10px auto 20px;
+    text-align: left;
+}
+
+.theme-container .theme-btn {
+    width: auto;
+    margin: 0;
+    padding: 9px 15px;
+}
+
+/* =========================
+   11. DARK MODE
+========================= */
+
+body.dark-mode {
+    background: #182536;
+    color: #e5eaf1;
+    color-scheme: dark;
+}
+
+body.dark-mode .navbar {
+    background: #243b55;
+}
+
+body.dark-mode .category-section,
+body.dark-mode .budget-card,
+body.dark-mode .budget-section,
+body.dark-mode .transaction-section,
+body.dark-mode .form-section,
+body.dark-mode .income,
+body.dark-mode .expense,
+body.dark-mode .transaction-card {
+    background: #26384b;
+    color: #e5eaf1;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode .analytics-header h1,
+body.dark-mode .budget-container h1,
+body.dark-mode .form-section h2,
+body.dark-mode .transaction-section h2 {
+    color: #f1f5f9;
+}
+
+body.dark-mode .income h3 {
+    color: #4ade80;
+}
+
+body.dark-mode .expense h3 {
+    color: #f87171;
+}
+
+body.dark-mode .budget-card h2,
+body.dark-mode .budget-card h3 {
+    color: #f1f5f9;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+    background-color: #34485e !important;
+    color: #ffffff !important;
+    border: 1px solid #52677e;
+}
+
+body.dark-mode select option {
+    background-color: #26384b;
+    color: #ffffff;
+}
+
+body.dark-mode input::placeholder {
+    color: #c0cad6;
+}
+
+body.dark-mode input:focus,
+body.dark-mode select:focus {
+    background-color: #34485e !important;
+    color: #ffffff !important;
+    outline-color: #60a5fa;
+}
+
+body.dark-mode li {
+    color: #e5eaf1;
+}
+
+body.dark-mode #transactionList li {
+    background: #26384b;
+    border-color: #40546a;
+}
+
+body.dark-mode p {
+    color: #cbd5e1;
+}
+
+/* =========================
+   12. MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px 10px;
+    }
+
+    .container {
+        width: 100%;
+        padding: 12px;
+    }
+
+    /* Navbar */
+
+    .navbar {
+        padding: 10px 15px;
+        gap: 10px;
+    }
+
+    .navbar-brand h2 {
+        font-size: 20px;
+    }
+
+    .navbar-brand p {
+        font-size: 11px;
+    }
+
+    .theme-btn {
+        padding: 6px 11px;
+        font-size: 12px;
+    }
+
+    .menu-btn {
+        width: 42px;
+        height: 42px;
+        font-size: 25px;
+    }
+
+    /* Dashboard */
+
+    .balance-card {
+        width: 100%;
+        padding: 22px 15px;
+        margin-bottom: 16px;
+        border-radius: 16px;
+    }
+
+    .balance-card h3 {
+        font-size: 16px;
+        margin-bottom: 8px;
+    }
+
+    .balance-card h2 {
+        font-size: 30px;
+    }
+
+    .summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .income,
+    .expense {
+        min-width: 0;
+        padding: 18px 10px;
+        border-radius: 15px;
+    }
+
+    .income h3,
+    .expense h3 {
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    .income h2,
+    .expense h2 {
+        font-size: 20px;
+        overflow-wrap: anywhere;
+    }
+
+    /* Form */
+
+    .form-section {
+        padding: 18px 15px;
+        border-radius: 16px;
+    }
+
+    .form-section h2 {
+        font-size: 21px;
+        margin-bottom: 18px;
+    }
+
+    .form-section > input,
+    .form-section > select {
+        min-height: 48px;
+        margin-bottom: 12px;
+        font-size: 15px;
+        border-radius: 12px;
+    }
+
+    .form-section > button {
+        min-height: 46px;
+        margin-top: 8px;
+        border-radius: 10px;
+        font-size: 15px;
+    }
+
+    /* Category */
+
+    .category-section {
+        width: 100%;
+        padding: 16px 14px;
+        margin-top: 18px;
+        margin-bottom: 16px;
+        border-radius: 15px;
+    }
+
+    .category-section h2 {
+        font-size: 19px;
+        margin-bottom: 15px;
+    }
+
+    .category-section ul {
+        padding-left: 0;
+    }
+
+    .category-section li {
+        padding: 12px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+        font-size: 14px;
+    }
+
+    /* Dashboard Transaction List */
+
+    #transactionList {
+        padding: 0;
+        margin: 0;
+    }
+
+    #transactionList li {
+        padding: 8px 10px;
+        margin-bottom: 8px;
+        border-radius: 10px;
+        min-height: auto;
+        overflow-wrap: anywhere;
+    }
+
+    #transactionList li h3 {
+        font-size: 14px;
+        margin: 2px 0 4px;
+    }
+
+    #transactionList li h2 {
+        font-size: 17px;
+        margin: 3px 0;
+    }
+
+    #transactionList li p {
+        font-size: 11px;
+        margin: 3px 0;
+    }
+
+    #transactionList li button {
+        padding: 5px 9px;
+        font-size: 11px;
+        margin: 2px;
+        border-radius: 7px;
+    }
+
+    /* History Page */
+
+    .container:has(.analytics-back-btn):has(#transactionList) {
+        padding: 8px;
+        margin-top: 5px;
+    }
+
+    .container:has(.analytics-back-btn):has(#transactionList) #filterType,
+    .container:has(.analytics-back-btn):has(#transactionList) #searchInput {
+        width: 100%;
+        display: block;
+        height: 45px;
+        margin-bottom: 10px;
+    }
+
+    .transaction-card {
+        position: relative;
+        align-items: flex-start;
+        padding: 12px;
+        gap: 10px;
+        margin-bottom: 9px;
+    }
+
+    .transaction-details {
+        padding-right: 5px;
+    }
+
+    .transaction-details h3 {
+        font-size: 16px;
+        overflow-wrap: anywhere;
+    }
+
+    .transaction-details h2 {
+        font-size: 19px;
+    }
+
+    .transaction-details p {
+        font-size: 13px;
+    }
+
+    .transaction-type {
+        width: fit-content;
+        margin-top: 5px;
+    }
+
+    .transaction-card .delete-btn {
+        align-self: center;
+        flex-shrink: 0;
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+
+    /* Analytics Page */
+
+    .container:has(#expenseChart) {
+        padding: 8px;
+        margin-top: 5px;
+    }
+
+    .container:has(#expenseChart) .category-section {
+        padding: 15px;
+        margin-bottom: 12px;
+    }
+
+    .container:has(#expenseChart) .category-section h2 {
+        font-size: 19px;
+    }
+
+    .section-subtitle {
+        font-size: 13px;
+        margin-bottom: 15px;
+    }
+
+    .chart-container {
+        width: 100%;
+        max-width: 100%;
+        height: 240px;
+        margin: 8px auto 12px;
+    }
+
+    #expenseDetails,
+    #monthlyReport {
+        padding: 0;
+        margin: 12px 0;
+    }
+
+    #expenseDetails li,
+    #monthlyReport li {
+        padding: 12px;
+        margin-bottom: 9px;
+        border-radius: 10px;
+        font-size: 13px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .container:has(#expenseChart) .analytics-back-btn {
+        width: auto;
+        margin-bottom: 16px;
+    }
+
+    /* Budget Page */
+
+    .budget-container {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+    }
+
+    .budget-container > h1 {
+        font-size: 23px;
+    }
+
+    .budget-container > p {
+        font-size: 13px;
+        line-height: 1.5;
+        margin-bottom: 20px;
+    }
+
+    .budget-section {
+        width: 100%;
+        padding: 16px;
+        margin-bottom: 18px;
+    }
+
+    .budget-section h2 {
+        font-size: 18px;
+        margin-bottom: 14px;
+    }
+
+    .budget-section input {
+        width: 100%;
+        min-height: 46px;
+        font-size: 14px;
+        border-radius: 10px;
+        margin-bottom: 12px;
+    }
+
+    .budget-section button {
+        width: 100%;
+        min-height: 44px;
+        border-radius: 9px;
+        font-size: 14px;
+    }
+
+    .budget-cards {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-top: 18px;
+        padding-bottom: 15px;
+    }
+
+    .budget-card {
+        width: 100%;
+        padding: 16px;
+        border-radius: 14px;
+        text-align: center;
+    }
+
+    .budget-card h3 {
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+
+    .budget-card h2 {
+        font-size: 21px;
+        overflow-wrap: anywhere;
+    }
+
+    .budget-container + .analytics-back-btn,
+    .analytics-back-btn {
+        margin: 8px 0 15px;
+    }
+}
+
+
+/* ===== Analytics Page Spacing ===== */
+
+.container:has(#expenseChart) {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* Back Button */
+
+.container:has(#expenseChart) .analytics-back-btn {
+    margin-bottom: 25px;
+}
+
+/* Analytics Sections */
+
+.container:has(#expenseChart) .category-section {
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 14px;
+}
+
+/* Section Headings */
+
+.container:has(#expenseChart) .category-section h2 {
+    margin-bottom: 10px;
+    font-size: 23px;
+}
+
+.section-subtitle {
+    margin-bottom: 20px;
+    color: #64748b;
+    font-size: 15px;
+}
+
+/* Chart */
+
+.container:has(#expenseChart) .chart-container {
+    max-width: 450px;
+    height: 350px;
+    margin: 20px auto 35px;
+    position: relative;
+}
+
+/* Expense Details */
+
+#expenseDetails {
+    margin-top: 15px;
+    padding-left: 20px;
+}
+
+#expenseDetails li {
+    margin-bottom: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    line-height: 1.5;
+}
+
+/* Monthly Report */
+
+#monthlyReport {
+    margin-top: 15px;
+    padding-left: 20px;
+}
+
+#monthlyReport li {
+    margin-bottom: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    line-height: 1.5;
+}
+
+/* Dark Mode */
+
+body.dark-mode .section-subtitle {
+    color: #cbd5e1;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .container:has(#expenseChart) {
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    .container:has(#expenseChart) .category-section {
+        padding: 18px 14px;
+        margin-bottom: 18px;
+    }
+
+    .container:has(#expenseChart) .category-section h2 {
+        font-size: 20px;
+    }
+
+    .container:has(#expenseChart) .chart-container {
+        width: 100%;
+        height: 280px;
+        margin: 15px auto 25px;
+    }
+
+    #expenseDetails,
+    #monthlyReport {
+        padding-left: 18px;
+    }
+}
+
+
+/* Analytics Top Spacing Fix */
+
+.container:has(#expenseChart) {
+    margin-top: 8px;
+}
+
+.container:has(#expenseChart) .analytics-back-btn {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.container:has(#expenseChart) .category-section:first-of-type {
+    margin-top: 0;
+}
+
+/* Mobile spacing */
+
+@media (max-width: 600px) {
+    .container:has(#expenseChart) {
+        margin-top: 5px;
+    }
+
+    .container:has(#expenseChart) .analytics-back-btn {
+        margin-bottom: 8px;
+    }
+}
+
+body:has(#expenseChart) > .analytics-back-btn {
+    display: block;
+    margin: 5px 0 12px 0;
+    width: fit-content;
+}
+
+.container:has(#expenseChart) {
+    margin-top: 0;
+}
+
+/* Transactions Dashboard Button */
+
+body:has(#transactionList) > .analytics-back-btn {
+    display: block;
+    margin: 5px 0 12px 0;
+    width: fit-content;
+}
+
+.container:has(.analytics-back-btn):has(#transactionList) {
+    margin-top: 0;
+}
+
+/* Transactions Dashboard Button */
+
+body:has(#transactionList) > .analytics-back-btn {
+    display: block;
+    margin: 5px 0 12px 0;
+    width: fit-content;
+}
+
+.container:has(#transactionList) {
+    margin-top: 0;
+}
+
+
+/* Transactions Search and Filter Size */
+
+.container:has(#transactionList) #filterType {
+    width: 100%;
+    max-width: 100%;
+    padding: 13px;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.container:has(#transactionList) #searchInput {
+    width: 100%;
+    max-width: 100%;
+    padding: 13px;
+    font-size: 16px;
+    margin-bottom: 20px;
+    display: block;
+}
+
+@media (max-width: 600px) {
+    .container:has(#transactionList) #filterType,
+    .container:has(#transactionList) #searchInput {
+        width: 100%;
+        font-size: 15px;
+        padding: 12px;
+    }
+}
+
+
+/* Budget Input Size Fix */
+
+.budget-section input#budgetInput {
+    width: 65%;
+    max-width: 100%;
+    min-height: 48px;
+    padding: 13px 15px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.budget-section button#setBudgetBtn {
+    min-height: 48px;
+    padding: 12px 25px;
+    font-size: 16px;
+}
+
+@media (max-width: 600px) {
+    .budget-section input#budgetInput {
+        width: 100%;
+        margin-bottom: 12px;
+    }
+
+    .budget-section button#setBudgetBtn {
+        width: 100%;
+    }
+}
+
+
+/* Budget Input and Button Adjustment */
+
+.budget-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.budget-section h2 {
+    margin-bottom: 10px;
+}
+
+.budget-section input#budgetInput {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    height: 50px;
+    padding: 12px 15px;
+    font-size: 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.budget-section button#setBudgetBtn {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    min-height: 48px;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 8px;
+}
+
+body.dark-mode .budget-section input#budgetInput {
+    background: #1e293b;
+    color: white;
+    border-color: #64748b;
+}
+
+@media (max-width: 600px) {
+    .budget-section input#budgetInput,
+    .budget-section button#setBudgetBtn {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+
+/* Budget Dashboard Button Position */
+
+body:has(.budget-container) > .analytics-back-btn {
+    display: block;
+    margin: 5px 0 12px 0;
+    width: fit-content;
+}
+
+.budget-container {
+    margin-top: 0;
+}
+
+/* Dashboard Navbar Bottom Spacing */
+
+body:has(#balance) .container {
+    margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+    body:has(#balance) .container {
+        margin-top: 22px;
+    }
+}
+
+
+/* ===== Modern Navbar Design ===== */
+
+.navbar {
+    background: #1e3a8a;
+    color: white;
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    border-radius: 12px;
+}
+
+.navbar-brand h2 {
+    color: white;
+    font-size: 23px;
+    margin-bottom: 4px;
+}
+
+.navbar-brand p {
+    color: #dbeafe;
+    font-size: 13px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+.nav-links a:hover {
+    background: #3b82f6;
+    transform: translateY(-2px);
+}
+
+/* Three Dot Menu */
+
+.menu-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    font-size: 25px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.menu-btn:hover {
+    background: #60a5fa;
+    transform: scale(1.05);
+}
+
+/* Dark Mode Button */
+
+.theme-btn {
+    margin-top: 10px;
+    padding: 8px 13px;
+    background: #334155;
+    color: white;
+    border: 1px solid #64748b;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.theme-btn:hover {
+    background: #475569;
+}
+
+/* Dark Navbar */
+
+body.dark-mode .navbar {
+    background: #0f172a;
+    border: 1px solid #334155;
+}
+
+/* Mobile Navbar */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 12px 15px;
+    }
+
+    .navbar-brand h2 {
+        font-size: 20px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 190px;
+        background: #1e3a8a;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+        padding: 12px;
+        border-radius: 10px;
+        z-index: 1000;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        text-align: left;
+    }
+
+    body.dark-mode .nav-links {
+        background: #0f172a;
+    }
+}
+
+
+/* Active Navbar Link */
+
+.nav-links a.active {
+    background: #3b82f6;
+    color: white;
+    border: 1px solid #93c5fd;
+    box-shadow: 0 3px 10px rgba(59, 130, 246, 0.25);
+}
+
+.nav-links a.active:hover {
+    background: #60a5fa;
+}
+
+/* Hamburger Menu - Desktop and Mobile */
+
+.menu-btn {
+    display: block;
+    cursor: pointer;
+}
+
+.nav-links {
+    display: none;
+}
+
+.nav-links.show {
+    display: flex;
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 190px;
+        flex-direction: column;
+        align-items: stretch;
+        background: #1e3a8a;
+        padding: 12px;
+        border-radius: 10px;
+        z-index: 1000;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+}
+
+/* Modern Balance Card */
+
+.balance-card {
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+    color: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(30, 58, 138, 0.2);
+    transition: 0.3s ease;
+}
+
+.balance-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(30, 58, 138, 0.3);
+}
+
+.balance-card h3 {
+    color: #dbeafe;
+    margin-bottom: 12px;
+}
+
+.balance-card h2 {
+    color: white;
+    font-size: 28px;
+}
+
+/* Modern Add Transaction Section */
+
+.form-section {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e2e8f0;
+}
+
+.form-section h2 {
+    color: #1e3a8a;
+    margin-bottom: 20px;
+    font-size: 23px;
+}
+
+.form-section input,
+.form-section select {
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 13px;
+    transition: 0.3s ease;
+}
+
+.form-section input:focus,
+.form-section select:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+/* Dark Mode */
+body.dark-mode .form-section {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+body.dark-mode .form-section h2 {
+    color: #93c5fd;
+}
+
+/* Modern Dashboard Buttons */
+
+#addBtn {
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#addBtn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(59, 130, 246, 0.3);
+}
+
+#exportBtn {
+    background: linear-gradient(135deg, #047857, #10b981);
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#exportBtn:hover {
+    background: #059669;
+    transform: translateY(-2px);
+}
+
+/* Modern Category Section */
+
+.category-section {
+    background: #f8fafc;
+    padding: 22px;
+    margin-top: 25px;
+    border-radius: 15px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.category-section h2 {
+    color: #1e3a8a;
+    margin-bottom: 18px;
+    font-size: 21px;
+}
+
+.category-section ul {
+    list-style: none;
+}
+
+.category-section li {
+    background: white;
+    padding: 13px 16px;
+    margin-bottom: 10px;
+    border-radius: 9px;
+    border-left: 4px solid #3b82f6;
+    transition: 0.3s ease;
+}
+
+.category-section li:hover {
+    transform: translateX(5px);
+}
+
+/* Dark Mode */
+
+body.dark-mode .category-section {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+body.dark-mode .category-section h2 {
+    color: #93c5fd;
+}
+
+body.dark-mode .category-section li {
+    background: #334155;
+    color: white;
+}
+
+/* Modern Transaction History */
+
+.transaction-section {
+    background: #f8fafc;
+    padding: 22px;
+    margin-top: 25px;
+    border-radius: 15px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.transaction-section h2 {
+    color: #1e3a8a;
+    margin-bottom: 18px;
+    font-size: 21px;
+}
+
+.transaction-section li {
+    background: white;
+    padding: 14px;
+    margin-bottom: 12px;
+    border-radius: 9px;
+    transition: 0.3s ease;
+}
+
+.transaction-section li:hover {
+    transform: translateX(4px);
+}
+
+/* Dark Mode */
+
+body.dark-mode .transaction-section {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+body.dark-mode .transaction-section h2 {
+    color: #93c5fd;
+}
+
+body.dark-mode .transaction-section li {
+    background: #334155;
+    color: white;
+}
+
+/* Modern Input Fields */
+
+.form-section input,
+.form-section select {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+    background: #f8fafc;
+    transition: 0.3s ease;
+}
+
+.form-section input:hover,
+.form-section select:hover {
+    border-color: #3b82f6;
+}
+
+.form-section input:focus,
+.form-section select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Dark Mode */
+
+body.dark-mode .form-section input,
+body.dark-mode .form-section select {
+    background: #0f172a;
+    color: white;
+    border-color: #475569;
+}
+
+/* Dashboard Container Styling */
+
+body:has(#balance) .container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 18px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+    body:has(#balance) .container {
+        margin: 20px auto;
+        padding: 12px;
+    }
+}
+
+/* Dashboard Smooth Animations */
+
+.balance-card,
+.income,
+.expense,
+.form-section,
+.category-section,
+.transaction-section {
+    animation: fadeUp 0.6s ease;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Button Click Animation */
+
+#addBtn,
+#exportBtn {
+    transition: all 0.25s ease;
+}
+
+#addBtn:active,
+#exportBtn:active {
+    transform: scale(0.95);
+}
+
+#addBtn:hover,
+#exportBtn:hover {
+    letter-spacing: 0.5px;
+}
+
+/* Dashboard Section Heading */
+
+.form-section h2 {
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.form-section h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #2563eb, #60a5fa);
+    border-radius: 5px;
+}
+
+/* Equal Width Dashboard Buttons */
+
+.form-section #addBtn,
+.form-section #exportBtn {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 5px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Category Heading Design */
+
+.category-section h2 {
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.category-section h2::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 3px;
+    margin-top: 12px;
+    background: linear-gradient(90deg, #2563eb, #60a5fa);
+    border-radius: 5px;
+}
+
+/* Transaction History Heading */
+
+.transaction-section h2 {
+    position: relative;
+    padding-bottom: 12px;
+}
+
+.transaction-section h2::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 3px;
+    margin-top: 12px;
+    background: linear-gradient(90deg, #2563eb, #60a5fa);
+    border-radius: 5px;
+}
+
+/* Dashboard Cards Glow Effect */
+
+.balance-card,
+.income,
+.expense {
+    transition: all 0.3s ease;
+}
+
+.balance-card:hover {
+    box-shadow: 0 10px 30px rgba(59, 130, 246, 0.35);
+}
+
+.income:hover {
+    box-shadow: 0 10px 30px rgba(16, 185, 129, 0.35);
+}
+
+.expense:hover {
+    box-shadow: 0 10px 30px rgba(239, 68, 68, 0.35);
+}
+
+/* Input Focus Effect */
+
+.form-section input:focus,
+.form-section select:focus {
+    outline: none;
+    border: 1px solid #2563eb;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+    transform: translateY(-2px);
+    transition: 0.3s ease;
+}
+
+/* Dashboard Sections Spacing */
+
+.form-section {
+    margin-bottom: 25px;
+}
+
+.category-section {
+    margin-top: 30px;
+    padding: 25px;
+}
+
+.transaction-section {
+    margin-top: 30px;
+    padding: 25px;
+}
+
+/* Dashboard Sections Spacing */
+
+.form-section {
+    margin-bottom: 25px;
+}
+
+.category-section {
+    margin-top: 30px;
+    padding: 25px;
+}
+
+.transaction-section {
+    margin-top: 30px;
+    padding: 25px;
+}
+
+/* Dashboard Amount Styling */
+
+.balance-card h2,
+.income h2,
+.expense h2 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-top: 10px;
+}
+
+/* Mobile View */
+
+@media (max-width: 600px) {
+    .balance-card h2,
+    .income h2,
+    .expense h2 {
+        font-size: 24px;
+    }
+}
+
+/* Transaction List Modern Design */
+
+.transaction-section li {
+    padding: 16px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    transition: 0.3s ease;
+}
+
+.transaction-section li:hover {
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+/* Dark Mode */
+
+body.dark-mode .transaction-section li {
+    border-color: #475569;
+}
+
+/* Mobile Dashboard Buttons */
+
+@media (max-width: 600px) {
+
+    .form-section #addBtn,
+    .form-section #exportBtn {
+        width: 100%;
+        min-height: 50px;
+        font-size: 15px;
+        padding: 14px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+}
+
+/* Category Items Hover Effect */
+
+.category-section li {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.category-section li:hover {
+    background: #eff6ff;
+    transform: translateX(6px);
+    border-left-color: #1d4ed8;
+}
+
+/* Dark Mode */
+
+body.dark-mode .category-section li:hover {
+    background: #475569;
+}
+
+/* Export Button Glow Effect */
+
+#exportBtn {
+    transition: all 0.3s ease;
+}
+
+#exportBtn:hover {
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+    transform: translateY(-3px);
+}
+
+#exportBtn:active {
+    transform: scale(0.96);
+}
+
+/* Premium Blue Gradient Background */
+
+body:has(#balance) {
+    background:
+        radial-gradient(
+            circle at top left,
+            #dbeafe,
+            transparent 45%
+        ),
+        linear-gradient(
+            135deg,
+            #eff6ff,
+            #f8fafc,
+            #dbeafe
+        );
+
+    background-attachment: fixed;
+}
+
+/* Dark Mode */
+
+body.dark-mode:has(#balance) {
+    background: #0f172a;
+}
+
+/* Analytics Main Cards */
+
+body:has(#expenseChart) .category-section {
+    background: white;
+    padding: 28px;
+    margin-bottom: 25px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    transition: 0.3s ease;
+}
+
+/* Dark Mode */
+
+body.dark-mode:has(#expenseChart) .category-section {
+    background: #1e293b;
+    border-color: #334155;
+}
+
+/* Analytics Heading Design */
+
+body:has(#expenseChart) .category-section h2 {
+    color: #1e3a8a;
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+body:has(#expenseChart) .category-section h2::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 3px;
+    margin-top: 12px;
+    background: linear-gradient(90deg, #2563eb, #60a5fa);
+    border-radius: 5px;
+}
+
+/* Dark Mode */
+
+body.dark-mode:has(#expenseChart) .category-section h2 {
+    color: #93c5fd;
+}
+
+/* Analytics Expense Details */
+body:has(#expenseChart) #expenseDetails {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+body:has(#expenseChart) #expenseDetails li {
+    background: #f1f5f9;
+    padding: 15px 18px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    border-left: 4px solid #2563eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.3s ease;
+}
+
+body:has(#expenseChart) #expenseDetails li:hover {
+    transform: translateX(5px);
+    background: #e2e8f0;
+}
+
+/* Dark Mode */
+body.dark-mode:has(#expenseChart) #expenseDetails li {
+    background: #334155;
+    color: #f8fafc;
+}
+
+body.dark-mode:has(#expenseChart) #expenseDetails li:hover {
+    background: #475569;
+}
+
+/* Monthly Expense Report */
+body:has(#expenseChart) #monthlyReport {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+body:has(#expenseChart) #monthlyReport li {
+    background: #f1f5f9;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    border-left: 4px solid #16a34a;
+    transition: 0.3s ease;
+}
+
+body:has(#expenseChart) #monthlyReport li:hover {
+    transform: translateX(5px);
+    background: #e2e8f0;
+}
+
+/* Dark Mode */
+body.dark-mode:has(#expenseChart) #monthlyReport li {
+    background: #334155;
+    color: #f8fafc;
+}
+
+body.dark-mode:has(#expenseChart) #monthlyReport li:hover {
+    background: #475569;
+}
+
+/* Analytics Chart Container */
+body:has(#expenseChart) .chart-container {
+    max-width: 500px;
+    height: 350px;
+    margin: 25px auto;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+}
+
+/* Dark Mode */
+body.dark-mode:has(#expenseChart) .chart-container {
+    background: #0f172a;
+    border-color: #334155;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    body:has(#expenseChart) .chart-container {
+        height: 280px;
+        padding: 10px;
+    }
+}
+
+/* Analytics Chart Container */
+body:has(#expenseChart) .chart-container {
+    max-width: 500px;
+    height: 350px;
+    margin: 25px auto;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+}
+
+/* Dark Mode */
+body.dark-mode:has(#expenseChart) .chart-container {
+    background: #0f172a;
+    border-color: #334155;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    body:has(#expenseChart) .chart-container {
+        height: 280px;
+        padding: 10px;
+    }
+}
+
+/* Analytics Page Animation */
+body:has(#expenseChart) .category-section {
+    animation: analyticsFade 0.7s ease;
+}
+
+@keyframes analyticsFade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

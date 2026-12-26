@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Analytics</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1e3a8a">
+</head>
+<body>
+     
+    
+<nav class="navbar">
+
+    <div class="navbar-brand">
+        <h2>Expense Tracker</h2>
+        <p>Manage your money smartly!</p>
+
+        <button id="themeBtn" class="theme-btn">
+            🌙 Dark Mode
+        </button>
+    </div>
+
+    <button id="menuBtn" class="menu-btn">
+        ☰
+    </button>
+
+    <div class="nav-links" id="navLinks">
+       <a href="index.html">Dashboard</a>
+<a href="history.html">Transactions</a>
+<a href="analytics.html">Analytics</a>
+<a href="budget.html">Budget</a>
+    </div>
+
+</nav>
+
+
+    <button class="analytics-back-btn" onclick="window.location.href='index.html'">
+    ← Dashboard
+</button>
+
+<div class="container">
+
+        <div class="category-section">
+           
+    <h2>Expense Breakdown</h2>
+<p class="section-subtitle">Category-wise spending</p>
+
+    <div class="chart-container">
+        <canvas id="expenseChart"></canvas>
+    </div>
+
+    <h2>Expense Details</h2>
+    <ul id="expenseDetails"></ul>
+</div>
+
+        <div class="category-section">
+         <h2>Monthly Expense Report</h2>
+         <ul id="monthlyReport"></ul>
+            
+        </div>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+    <script src="analytics.js"></script>
+    <script src="theme.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+
+    let refreshing = false;
+
+    navigator.serviceWorker.addEventListener("controllerchange", function() {
+        if (!refreshing) {
+            refreshing = true;
+            window.location.reload();
+        }
+    });
+
+    window.addEventListener("load", function() {
+
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(function(registration) {
+
+                console.log("Service Worker Registered!", registration);
+
+                registration.update();
+
+                document.addEventListener("visibilitychange", function() {
+                    if (document.visibilityState === "visible") {
+                        registration.update();
+                    }
+                });
+
+            })
+            .catch(function(error) {
+                console.log("Service Worker Error:", error);
+            });
+
+    });
+}
+</script>
+
+</body>
+</html>

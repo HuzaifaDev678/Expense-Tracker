@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthly Budget - Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1e3a8a">
+</head>
+<body>
+   
+<nav class="navbar">
+
+    <div class="navbar-brand">
+        <h2>Expense Tracker</h2>
+        <p>Manage your money smartly!</p>
+
+        <button id="themeBtn" class="theme-btn">
+            🌙 Dark Mode
+        </button>
+    </div>
+
+    <button id="menuBtn" class="menu-btn">
+        ☰
+    </button>
+
+    <div class="nav-links" id="navLinks">
+       <a href="index.html">Dashboard</a>
+<a href="history.html">Transactions</a>
+<a href="analytics.html">Analytics</a>
+<a href="budget.html">Budget</a>
+    </div>
+
+</nav>
+
+    <button class="analytics-back-btn" onclick="window.location.href='index.html'">
+    ← Dashboard
+</button>
+
+   
+<div class="budget-container">
+
+    <h1>Monthly Budget</h1>
+    <p>Track your monthly spending and savings.</p>
+
+    <div class="budget-section">
+
+        <h2>Set Your Monthly Budget</h2>
+
+        <input
+            type="number"
+            id="budgetInput"
+            placeholder="Enter monthly budget"
+        >
+
+        <button id="setBudgetBtn">Set Budget</button>
+
+    </div>
+
+    <div class="budget-cards">
+
+        <div class="budget-card">
+            <h3>Monthly Budget</h3>
+            <h2 id="budgetLimit">Rs 0</h2>
+        </div>
+
+        <div class="budget-card">
+            <h3>Total Spent</h3>
+            <h2 id="budgetSpent">Rs 0</h2>
+        </div>
+
+        <div class="budget-card">
+            <h3>Remaining Budget</h3>
+            <h2 id="budgetRemaining">Rs 0</h2>
+        </div>
+
+    </div>
+
+</div>
+
+    <script src="budget.js"></script>
+    <script src="theme.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+
+    let refreshing = false;
+
+    navigator.serviceWorker.addEventListener("controllerchange", function() {
+        if (!refreshing) {
+            refreshing = true;
+            window.location.reload();
+        }
+    });
+
+    window.addEventListener("load", function() {
+
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(function(registration) {
+
+                console.log("Service Worker Registered!", registration);
+
+                registration.update();
+
+                document.addEventListener("visibilitychange", function() {
+                    if (document.visibilityState === "visible") {
+                        registration.update();
+                    }
+                });
+
+            })
+            .catch(function(error) {
+                console.log("Service Worker Error:", error);
+            });
+
+    });
+}
+</script>
+    
+</body>
+</html>

@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1e3a8a">
+</head>
+<body>
+   
+<nav class="navbar">
+
+    <div class="navbar-brand">
+        <h2>Expense Tracker</h2>
+        <p>Manage your money smartly!</p>
+
+        <button id="themeBtn" class="theme-btn">
+            🌙 Dark Mode
+        </button>
+    </div>
+
+    <button id="menuBtn" class="menu-btn">
+    ☰
+</button>
+
+    <div class="nav-links" id="navLinks">
+        <a href="index.html" class="active">Dashboard</a>
+        <a href="history.html">Transactions</a>
+        <a href="analytics.html">Analytics</a>
+        <a href="budget.html">Budget</a>
+    </div>
+
+</nav>
+
+    <div class="container">
+
+        <div class="balance-card">
+            <h3>💰 Total Balance</h3>
+            <h2 id="balance">Rs 0</h2>
+        </div>
+
+        <div class="summary">
+            <div class="income">
+                <h3>📈 Total Income</h3>
+                <h2 id="income">Rs 0</h2>
+            </div>
+
+            <div class="expense">
+                <h3>📉 Total Expenses</h3>
+                <h2 id="expense">Rs 0</h2>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h2>Add Transaction</h2>
+
+            <input type="text" id="description"
+                placeholder="Enter description">
+
+            <input type="number" id="amount"
+                placeholder="Enter amount">
+
+            <select id="type">
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+            </select>
+
+            <select id="category">
+                <option value="Other">Select Category</option>
+                <option value="Food">Food</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Transport">Transport</option>
+                <option value="Bills">Bills</option>
+                <option value="Gym">Gym</option>
+                <option value="Education">Education</option>
+                <option value="Salary">Salary</option>
+                <option value="Freelancing">Freelancing</option>
+                <option value="Business">Business</option>
+                <option value="Gift">Gift</option>
+                <option value="Other">Other</option>
+            </select>
+
+
+            <button id="addBtn">Add Transaction</button>
+            <button id="exportBtn">📥 Export Transactions</button>
+            
+        
+        <div class="category-section">
+             <h2>Category-wise Expenses</h2>
+             <ul id="categorySummary"></ul>
+       </div>
+
+        <div class="transaction-section" id="hiddenHistory">
+            <h2>Transaction History</h2>
+            <select id="filterType">
+                <option value="all">All Transactions</option>
+                <option value="income">Income Only</option>
+                <option value="expense">Expenses Only</option>
+            </select>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search transaction..."
+            >
+            <ul id="transactionList"></ul>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script src="theme.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+
+    let refreshing = false;
+
+    // New version activate hone par app reload hogi
+    navigator.serviceWorker.addEventListener("controllerchange", function() {
+        if (!refreshing) {
+            refreshing = true;
+            window.location.reload();
+        }
+    });
+
+    window.addEventListener("load", function() {
+
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(function(registration) {
+
+                console.log("Service Worker Registered!", registration);
+
+                // New updates check karna
+                registration.update();
+
+                // Jab user dobara app open kare
+                document.addEventListener("visibilitychange", function() {
+                    if (document.visibilityState === "visible") {
+                        registration.update();
+                    }
+                });
+
+            })
+            .catch(function(error) {
+                console.log("Service Worker Error:", error);
+            });
+
+    });
+}
+</script>
+
+</body>
+</html>
